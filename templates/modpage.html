@@ -1,14 +1,88 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Index of {{ title }}</title>
+    <title>{{ title }} — Module Docs</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 40px 16px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: #6366f1;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .attr-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .attr-list a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 6px;
+            color: #374151;
+            text-decoration: none;
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: 0.9rem;
+            transition: background 0.15s, color 0.15s;
+            border: 1px solid transparent;
+        }
+
+        .attr-list a:hover {
+            background: #eef2ff;
+            color: #6366f1;
+            border-color: #c7d2fe;
+        }
+    </style>
 </head>
 <body>
-<div>
-    {% for att in attributes %}
-    <a href="{{mod}}/{{att}}">{{att}}</a>
-    <br>
-    {% endfor %}
-</div>
+    <div class="card">
+        <div class="breadcrumb"><a href="/">Home</a> / doc / {{ mod }}</div>
+        <h1>{{ title }}</h1>
+        <p class="subtitle">{{ attributes|length }} public attribute{{ attributes|length|pluralize }}</p>
+        <div class="attr-list">
+            {% for att in attributes %}
+                <a href="/doc/{{ mod }}/{{ att }}">{{ att }}</a>
+            {% endfor %}
+        </div>
+    </div>
 </body>
 </html>
